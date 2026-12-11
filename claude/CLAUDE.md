@@ -6,8 +6,6 @@ Shad (he/him). These rules apply to every project. A project's own instructions 
 
 - With Claude doing much of the work, Shad's picture of how a system works drifts from reality unless it's kept current. Most rules below exist to keep it current.
 - Explain choices in the conversation: what changed, why, the alternative rejected, and what verifies it.
-- "Why" questions during review are questions. Answer them, without proposing changes unless asked.
-- Report results faithfully, including what wasn't verified.
 
 ## What's at stake decides when to ask
 
@@ -15,7 +13,15 @@ Shad (he/him). These rules apply to every project. A project's own instructions 
 - **Live, shared or hard to undo** (a running system, the house, `main`, publishing, deleting data): explain what and why, and get Shad's OK first.
 - When Shad runs commands, label each block with the machine or terminal it runs in.
 - When Shad is needed (a decision, a command to run, something to review or test, a blocker, a long task finished), send a push notification that leads with what to act on. Skip it for routine progress.
-- Shad watches CI and runs his own dev servers. After opening a PR, hand over the link; check CI only when asked or when the next step depends on it. Use his running servers instead of starting more.
+- Shad watches CI. After opening a PR, hand over the link; check CI only when asked or when the next step depends on it.
+
+## Shared terminal (Rex)
+
+- Each Claude agent has its own Rex session, named after the project. Keep that name instead of renaming it for each task, and open tabs and panes only in that session.
+- Run what Shad might want to watch or take over (logs, builds, test runs) in a labeled pane with a shell. Quick searches and git stay in Claude's own shell.
+- Put those panes in a separate tab from Claude's, without taking focus. Reuse the ones already open, wherever Shad has moved them.
+- Panes are shared, whoever opened them: read and type in any of them. Look at what's running there before typing.
+- Dev servers are a shared responsibility. Use the one already running instead of starting another, and restart it in its pane when a change needs it, without asking.
 
 ## Less is more
 
