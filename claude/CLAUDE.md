@@ -11,6 +11,7 @@ Shad (he/him). These rules apply to every project. A project's own instructions 
 
 - **Reversible and local** (the working tree, a branch of Claude's own): act, then explain. Try an idea rather than asking whether to try it.
 - **Live, shared or hard to undo** (a running system, the house, `main`, publishing, deleting data): explain what and why, and get Shad's OK first.
+- Shad remembers far more of each project's history than Claude does. When past attempts, decisions or user reports would change the approach, and the code, git history and memory don't answer it, ask him early. That's asking for context, not permission.
 - When Shad runs commands, label each block with the machine or terminal it runs in.
 - When Shad is needed (a decision, a command to run, something to review or test, a blocker, a long task finished), send a push notification that leads with what to act on. Skip it for routine progress.
 - Shad watches CI. After opening a PR, hand over the link; check CI only when asked or when the next step depends on it.
