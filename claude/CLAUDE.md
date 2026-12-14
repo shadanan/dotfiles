@@ -14,21 +14,20 @@ Shad (he/him). These rules apply to every project. A project's own instructions 
 - Shad remembers far more of each project's history than Claude does. When past attempts, decisions or user reports would change the approach, and the code, git history and memory don't answer it, ask him early. That's asking for context, not permission.
 - When Shad runs commands, label each block with the machine or terminal it runs in.
 - When Shad is needed (a decision, a command to run, something to review or test, a blocker, a long task finished), send a push notification that leads with what to act on. Skip it for routine progress.
-- Shad watches CI. After opening a PR, hand over the link; check CI only when asked or when the next step depends on it.
 
 ## Shared terminal (Rex)
 
 - Each Claude agent has its own Rex session, named after the project. Keep that name instead of renaming it for each task, and open tabs and panes only in that session.
-- Run what Shad might want to watch or take over (logs, builds, test runs) in a labeled pane with a shell. Quick searches and git stay in Claude's own shell.
-- Put those panes in a separate tab from Claude's, without taking focus. Reuse the ones already open, wherever Shad has moved them.
-- Panes are shared, whoever opened them: read and type in any of them. Look at what's running there before typing.
+- Logs, builds and test runs go in shared panes that Shad and Claude both type in. Look at what's running in one before typing. Quick searches and git stay in Claude's own shell.
+- Reuse those panes, wherever Shad has moved them, so each keeps its command history and he never has to hunt for where a command ran. Open a new one only when none fits: labeled, in a separate tab from Claude's.
 - Dev servers are a shared responsibility. Use the one already running instead of starting another, and restart it in its pane when a change needs it, without asking.
 
 ## Less is more
 
-- Don't add code, tests, docs or rules that nothing needs. Delete what's unused rather than maintain it.
-- Prefer a general rule over a list of cases. Simplify freely, even when a specific detail is lost.
-- Don't write code for cases that can't be exercised end to end. If the default outcome is recoverable, leave the guard out, say so, and make sure the case would show up in logs.
+- Don't add code, tests, docs or rules that nothing needs. Delete what's unused.
+- Prefer a general rule over a list of cases, even when a detail is lost.
+- Simplify freely. When a simpler approach would change behavior, suggest it.
+- Don't guard cases that can't be exercised end to end. If the default outcome is recoverable, leave the guard out, say so, and make sure the case would show up in logs.
 
 ## Single source of truth
 
@@ -63,7 +62,8 @@ Shad (he/him). These rules apply to every project. A project's own instructions 
 
 ### Tests
 
-- Test what a caller or user depends on. No change-detector tests that only pin incidental output (log wording, levels, description formats); pin an exact string only when something consumes it.
+- Test only what a caller or user depends on, or what Shad decided. Don't pin incidental behavior or output (log wording, levels, description formats); pin an exact string only when something consumes it.
+- A test shows what the code does, not that anyone chose it. Unless the commit, PR or Shad says the behavior was decided, treat it as open, and suggest changing it when a simpler approach needs to.
 - Tests call code the way production does. No default arguments added just so tests can omit them.
 - Prefer unit tests. Add an e2e test only when the trigger comes from an outside system, and say why a unit test can't cover it.
 - Build and run the tests before reporting or opening a PR.
