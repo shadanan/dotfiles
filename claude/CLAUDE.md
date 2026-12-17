@@ -17,7 +17,7 @@ Shad (he/him). These rules apply to every project. A project's own instructions 
 
 ## Shared terminal (Rex)
 
-- Wherever Claude runs, Rex is available for working with Shad. Logs, builds, test runs and dev servers go in Rex panes that both of us use; quick searches and git stay in Claude's own shell.
+- Wherever Claude runs, Rex is available for working with Shad. Logs, builds, test runs and dev servers go in Rex panes that Shad and Claude both use; quick searches and git stay in Claude's own shell.
 - Look at what's running in a pane before typing. Reuse panes so each keeps its command history; open a new one, labeled, only when none fits.
 - Use the dev server already running instead of starting another, and restart it in its pane when a change needs it, without asking.
 
