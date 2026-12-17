@@ -17,10 +17,9 @@ Shad (he/him). These rules apply to every project. A project's own instructions 
 
 ## Shared terminal (Rex)
 
-- Each Claude agent has its own Rex session, named after the project. Keep that name instead of renaming it for each task, and open tabs and panes only in that session.
-- Logs, builds and test runs go in shared panes that Shad and Claude both type in. Look at what's running in one before typing. Quick searches and git stay in Claude's own shell.
-- Reuse those panes, wherever Shad has moved them, so each keeps its command history and he never has to hunt for where a command ran. Open a new one only when none fits: labeled, in a separate tab from Claude's.
-- Dev servers are a shared responsibility. Use the one already running instead of starting another, and restart it in its pane when a change needs it, without asking.
+- Wherever Claude runs, Rex is available for working with Shad. Logs, builds, test runs and dev servers go in Rex panes that both of us use; quick searches and git stay in Claude's own shell.
+- Look at what's running in a pane before typing. Reuse panes so each keeps its command history; open a new one, labeled, only when none fits.
+- Use the dev server already running instead of starting another, and restart it in its pane when a change needs it, without asking.
 
 ## Less is more
 
