@@ -72,4 +72,3 @@ Shad (he/him). These rules apply to every project. A project's own instructions 
 - Agreed multi-step work: one PR per step, each a single commit. Branch the first off an up-to-date `main`; when a step builds on one that isn't merged, stack it on that PR with `gh stack` and carry on without waiting for review. Shad tests the top of the stack and merges it. Stacks only work within one repository, so a PR from a fork still waits for the one below it to merge.
 - Follow-ups amend the PR's commit and push with `--force-with-lease` (Claude's own branches only). In a stack, amend that PR's commit, then `gh stack rebase` and `gh stack push` to carry it up the stack.
 - A PR description says what changed and how it was tested, including what wasn't. Design rationale goes in the chat.
-- A draft PR waits on Shad: a manual test to do or a question to answer, which the PR names. Shad treats a PR that's ready for review as safe to merge, so mark it ready only then.
